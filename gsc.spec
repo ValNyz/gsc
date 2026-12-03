@@ -1,13 +1,17 @@
+# 1992 K&R code: empty-paren prototypes are invalid in C23 (GCC 15 default, F42+)
+%global optflags %{optflags} -std=gnu17
+
 Name:       {{{ git_dir_name }}}
 Version:    1.2
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    Hubble Guide Star Catalog (GSC)
 License:    GPLv3
 
 # Needed for local packaging (double percent signs): %%undefine _disable_source_fetch
 URL:        https://github.com/ValNyz/gsc
 VCS:        {{{ git_dir_vcs }}}
-Source0:    https://cdsarc.u-strasbg.fr/viz-bin/nph-Cat/tar.gz?bincats/GSC_1.2#/%{name}-%{version}.tar.gz
+# Originally https://cdsarc.u-strasbg.fr/viz-bin/nph-Cat/tar.gz?bincats/GSC_1.2 (gone, 404)
+Source0:    https://github.com/ValNyz/gsc/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Patch0:     Makefile.patch
 Patch1:     decode.c.patch
 Patch2:     get_head.c.patch
@@ -57,6 +61,10 @@ done
 
 %changelog
 {{{ git_dir_changelog }}}
+
+* Thu Dec 03 2026 Valentin Nyzam <valentin.nyzam@gmail.com> - 1.2-3
+- Build with -std=gnu17: K&R prototypes break under GCC 15's C23 default (F42+)
+- Source0 now a GitHub release mirror: the CDS URL is gone
 
 * Sun Aug 18 2024 Valentin Nyzam <valentin.nyzam@gmail.com>
 - Fix compilation error on newest gcc. Work up to Fedora 41.
