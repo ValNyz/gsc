@@ -3,7 +3,7 @@
 
 Name:       {{{ git_dir_name }}}
 Version:    1.2
-Release:    3%{?dist}
+Release:    4%{?dist}
 Summary:    Hubble Guide Star Catalog (GSC)
 License:    GPLv3
 
@@ -20,6 +20,9 @@ Patch4:     to_d.c.patch
 Patch5:     genreg.c.patch
 
 BuildRequires: gcc
+
+# gambit-c (Scheme compiler) also ships /usr/bin/gsc
+Conflicts:  gambit-c
 
 %description
 The GSC 1.2 catalog from u-strasbg.fr
@@ -61,6 +64,9 @@ done
 
 %changelog
 {{{ git_dir_changelog }}}
+
+* Thu Dec 10 2026 Valentin Nyzam <valentin.nyzam@gmail.com> - 1.2-4
+- Restore Conflicts: gambit-c, which also ships /usr/bin/gsc
 
 * Thu Dec 03 2026 Valentin Nyzam <valentin.nyzam@gmail.com> - 1.2-3
 - Build with -std=gnu17: K&R prototypes break under GCC 15's C23 default (F42+)
