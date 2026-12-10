@@ -3,9 +3,11 @@
 
 Name:       {{{ git_dir_name }}}
 Version:    1.2
-Release:    4%{?dist}
+Release:    5%{?dist}
 Summary:    Hubble Guide Star Catalog (GSC)
-License:    GPLv3
+# Catalog and C programs: Copyright 1992 AURA, no explicit license (see COPYING.GSC).
+# The spec file and patches themselves are GPL-3.0 (LICENSE in the git repository).
+License:    LicenseRef-GSC-AURA
 
 # Needed for local packaging (double percent signs): %%undefine _disable_source_fetch
 URL:        https://github.com/ValNyz/gsc
@@ -18,6 +20,7 @@ Patch2:     get_head.c.patch
 Patch3:     gsc.c.patch
 Patch4:     to_d.c.patch
 Patch5:     genreg.c.patch
+Source1:    COPYING.GSC
 
 BuildRequires: gcc
 
@@ -35,6 +38,7 @@ The GSC 1.2 catalog from u-strasbg.fr
 %patch 3 -p0
 %patch 4 -p0
 %patch 5 -p0
+cp -p %{SOURCE1} .
 
 %build
 cd src
@@ -58,12 +62,17 @@ for gsc_folder in N* S*; do
 done
 
 %files
+%license COPYING.GSC
 %{_datadir}/GSC/*
 %{_bindir}/*
 
 
 %changelog
 {{{ git_dir_changelog }}}
+
+* Thu Dec 10 2026 Valentin Nyzam <valentin.nyzam@gmail.com> - 1.2-5
+- License is LicenseRef-GSC-AURA, not GPLv3: the catalog and its programs are
+  Copyright 1992 AURA with no explicit license; ship COPYING.GSC
 
 * Thu Dec 10 2026 Valentin Nyzam <valentin.nyzam@gmail.com> - 1.2-4
 - Restore Conflicts: gambit-c, which also ships /usr/bin/gsc
